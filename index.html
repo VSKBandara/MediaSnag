@@ -1,1095 +1,642 @@
-<?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html lang="en">
 <head>
-	<meta name="google-site-verification" content="BAS8BuBYwrcbMLfaYR60Le2Bq_5oiISx4w9MVMEM5qI" />
-  <meta charset='utf-8'/>
-  <meta content='width=device-width, initial-scale=1' name='viewport'/>
-  <title>Blogs & Tools</title>
-  <b:include data='blog' name='all-head-content'/>
-  
-  <!-- BOOTSTRAP CDN -->
-  <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css' rel='stylesheet'/>
-  <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' rel='stylesheet'/>
-  
-  <!-- MINIMAL CUSTOM CSS -->
-  <style>
-    :root {
-      --fb: #1877F2; --yt: #FF0000; --tt: #000000; --any: #4CAF50;
-      --any-alt: #8BC34A; --shadow: 0 4px 15px rgba(0,0,0,0.1);
-      --light-purple: #f5f0ff;
-      --purple-border: #d9c2ff;
-    }
-    body { 
-      background-color: #f8f9fa; 
-      color: #333; 
-      font-family: 'Segoe UI', system-ui, sans-serif; 
-      padding-top: 70px; 
-    }
-    .navbar { 
-      box-shadow: 0 2px 10px rgba(0,0,0,0.08); 
-      background: linear-gradient(120deg, #4a1bb5 0%, #2c0a73 100%) !important;
-      transition: all 0.3s ease;
-    }
-    .navbar-brand {
-      font-weight: 700;
-      font-size: 1.4rem;
-      display: flex;
-      align-items: center;
-    }
-    .navbar-brand i {
-      margin-right: 8px;
-      font-size: 1.6rem;
-      transition: color 0.3s ease;
-    }
-    .navbar-brand i:hover {
-      color: #FFD700 !important;
-    }
-    .nav-link {
-      font-weight: 500;
-      position: relative;
-      margin: 0 5px;
-      padding: 8px 10px !important;
-      border-radius: 6px;
-      transition: all 0.3s ease;
-      color: rgba(255,255,255,0.85) !important;
-    }
-    .nav-link:hover, 
-    .nav-link:focus {
-      color: white !important;
-      background: rgba(255,255,255,0.15) !important;
-      transform: translateY(-1px);
-    }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: 3px;
-      left: 50%;
-      width: 0;
-      height: 2px;
-      background: white;
-      border-radius: 2px;
-      transition: all 0.3s ease;
-      transform: translateX(-50%);
-    }
-    .nav-link:hover::after {
-      width: 70%;
-    }
-    .nav-link.active {
-      color: white !important;
-      background: rgba(255,255,255,0.2) !important;
-    }
-    .tools-section { 
-      background: lightblue; 
-      border-radius: 16px; 
-      box-shadow: var(--shadow); 
-      padding: 25px; 
-      margin: 30px 0; 
-    }
-    .tool-tab { 
-      font-weight: 600; 
-      padding: 10px 15px; 
-      border-radius: 8px 8px 0 0; 
-      cursor: pointer; 
-      display: flex; 
-      align-items: center; 
-      gap: 8px; 
-      transition: all 0.3s; 
-      color: white !important;
-    }
-    .tool-tab.active { 
-      background: white; 
-      color: black !important; 
-      box-shadow: 0 -3px 0 var(--current); 
-    }
-    .tool-panel { 
-      display: none; 
-      padding-top: 20px; 
-    }
-    .tool-panel.active { 
-      display: block; 
-    }
-    .tool-btn {
-      color: white !important;
-      font-weight: 500;
-      padding: 10px 20px;
-      border-radius: 8px;
-      transition: all 0.2s;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-    }
-    .tool-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    }
-    .fb-btn { background-color: var(--fb) !important; border-color: var(--fb) !important; }
-    .yt-btn { background-color: var(--yt) !important; border-color: var(--yt) !important; }
-    .tt-btn { 
-      background-color: var(--tt) !important; 
-      border-color: var(--tt) !important; 
-      color: white !important;
-    }
-    .any-btn { background-color: var(--any) !important; border-color: var(--any) !important; }
-    .any-btn.alt { 
-      background-color: var(--any-alt) !important; 
-      border-color: var(--any-alt) !important; 
-      margin-left: 10px; 
-    }
-    .disclaimer { 
-      font-size: 0.85rem; 
-      color: #6c757d; 
-      margin-top: 15px; 
-      padding-top: 12px; 
-      border-top: 1px dashed #dee2e6; 
-      line-height: 1.5; 
-    }
-    .cartoon-item { 
-      background: var(--light-purple); 
-      border: 1px solid var(--purple-border);
-      border-radius: 12px; 
-      overflow: hidden; 
-      box-shadow: var(--shadow); 
-      margin-bottom: 25px; 
-      transition: transform 0.3s, box-shadow 0.3s; 
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-    .cartoon-item:hover { 
-      transform: translateY(-5px); 
-      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-    }
-    .thumbnail-container { 
-      position: relative; 
-      padding-top: 56.25%; 
-      cursor: pointer; 
-      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-      border-radius: 12px 12px 0 0;
-    }
-    .thumbnail { 
-      position: absolute; 
-      top: 0; 
-      left: 0; 
-      width: 100%; 
-      height: 100%; 
-      object-fit: cover;
-      transition: opacity 0.3s;
-    }
-    .cartoon-item:hover .thumbnail {
-      opacity: 0.9;
-    }
-    .play-overlay { 
-      position: absolute; 
-      top: 0; 
-      left: 0; 
-      width: 100%; 
-      height: 100%; 
-      background: rgba(0,0,0,0.25); 
-      display: flex; 
-      align-items: center; 
-      justify-content: center; 
-      color: white; 
-      font-size: 2.5rem; 
-      opacity: 0; 
-      transition: opacity 0.3s; 
-      border-radius: 12px 12px 0 0;
-    }
-    .cartoon-item:hover .play-overlay { 
-      opacity: 1; 
-    }
-    .cartoon-title { 
-      padding: 15px; 
-      font-weight: 600; 
-      min-height: 50px; 
-      color: #2c0a73;
-      text-align: center;
-      flex-grow: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .category-card { 
-      border-radius: 16px; 
-      padding: 30px; 
-      color: white; 
-      text-align: center; 
-      box-shadow: var(--shadow); 
-      transition: all 0.4s ease; 
-      position: relative; 
-      overflow: hidden; 
-      height: 100%;
-      border: 2px solid rgba(255,255,255,0.3);
-      margin-bottom: 20px;
-    }
-    .category-card:hover { 
-      transform: translateY(-5px) scale(1.02); 
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-      border-color: rgba(255,255,255,0.6);
-    }
-    .category-card::before { 
-      content: ''; 
-      position: absolute; 
-      top: -50%; 
-      left: -50%; 
-      width: 200%; 
-      height: 200%; 
-      background: rgba(255,255,255,0.1); 
-      transform: rotate(30deg); 
-      transition: transform 0.7s ease; 
-    }
-    .category-card:hover::before { 
-      transform: rotate(30deg) translate(30%, 30%); 
-    }
-    .category-card.education { background: linear-gradient(135deg, #11998e, #38ef7d); }
-    .category-card.income { background: linear-gradient(135deg, #ff512f, #f09819); }
-    .category-card.stories { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
-    .category-icon { 
-      font-size: 2.8rem; 
-      margin-bottom: 15px; 
-      text-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    }
-    .post-card { 
-      background: white; 
-      border-radius: 16px; 
-      box-shadow: var(--shadow); 
-      margin-bottom: 30px; 
-      overflow: hidden; 
-      transition: transform 0.3s; 
-      border: 1px solid #eee;
-    }
-    .post-card:hover { 
-      transform: translateY(-3px); 
-      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
-    }
-    .post-body { 
-      padding: 25px; 
-    }
-    .post-snippet {
-      color: #555;
-      line-height: 1.6;
-      margin: 15px 0;
-    }
-    .read-more-btn {
-      display: inline-block;
-      margin-top: 10px;
-      color: var(--any) !important;
-      font-weight: 500;
-      text-decoration: none !important;
-      transition: all 0.2s;
-    }
-    .read-more-btn:hover {
-      color: var(--any-alt) !important;
-      padding-left: 5px;
-    }
-    .label-badge { 
-      background: #e9ecef; 
-      color: #495057; 
-      font-size: 0.85rem; 
-      padding: 4px 12px; 
-      border-radius: 20px; 
-      margin: 3px; 
-      display: inline-block; 
-      border: 1px solid #ddd;
-    }
-    footer { 
-      background: linear-gradient(120deg, #1a1a2e 0%, #16213e 100%); 
-      color: #aaa; 
-      padding: 40px 0 20px; 
-      margin-top: 50px; 
-      border-top: 1px solid #333;
-    }
-    .footer-links a { 
-      color: #ddd; 
-      text-decoration: none; 
-      margin: 0 15px; 
-      transition: color 0.2s; 
-      font-weight: 500;
-      display: inline-block;
-      padding: 5px 0;
-    }
-    .footer-links a:hover { 
-      color: var(--any); 
-      text-decoration: underline;
-    }
-    .copyright { 
-      text-align: center; 
-      padding-top: 20px; 
-      border-top: 1px solid #333; 
-      font-size: 0.9rem; 
-      color: #bbb;
-    }
+<meta name="google-site-verification" content="BAS8BuBYwrcbMLfaYR60Le2Bq_5oiISx4w9MVMEM5qI" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-	  /* GAMES */
+<!-- SEO -->
+<title>MediaSnag - Video Download Tools, Games &amp; Learning Blogs</title>
+<meta name="description" content="MediaSnag is a portal to free video download tools, HTML games, cartoons, learning blogs and Dark Creative Universe, a cinematic space for bold creative experiments.">
+<link rel="canonical" href="https://vskbandara.github.io/MediaSnag/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#4a1bb5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MediaSnag">
+<meta property="og:title" content="MediaSnag - Tools, Games &amp; Learning Blogs">
+<meta property="og:description" content="One portal for video tools, games, cartoons, learning blogs and a cinematic creative universe.">
+<meta property="og:url" content="https://vskbandara.github.io/MediaSnag/">
+<meta property="og:image" content="https://vskbandara.github.io/MediaSnag/mediasnag-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MediaSnag - Tools, Games &amp; Learning Blogs">
+<meta name="twitter:description" content="One portal for video tools, games, cartoons, learning blogs and a cinematic creative universe.">
+<meta name="twitter:image" content="https://vskbandara.github.io/MediaSnag/mediasnag-og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"MediaSnag","url":"https://vskbandara.github.io/MediaSnag/","description":"A portal to video download tools, HTML games, cartoons, learning blogs and Dark Creative Universe."}
+</script>
 
-  .creative-card {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    color: #000;
-    transition: 0.4s;
-  }
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 
-  .creative-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 0 25px rgba(0,255,255,0.4);
-  }
-	  
-    /* Cookie Banner - Fixed Logic */
-    .cookie-banner { 
-      position: fixed; 
-      bottom: 20px; 
-      left: 20px; 
-      right: 20px; 
-      background: linear-gradient(120deg, #2c0a73 0%, #4a1bb5 100%); 
-      color: white; 
-      padding: 18px 25px; 
-      border-radius: 14px;
-      box-shadow: 0 -5px 25px rgba(0,0,0,0.35); 
-      z-index: 9999; 
-      display: flex; 
-      align-items: center; 
-      justify-content: space-between; 
-      flex-wrap: wrap; 
-      gap: 15px;
-      transform: translateY(100px);
-      opacity: 0;
-      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      max-width: 900px;
-      margin: 0 auto;
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-    .cookie-banner.show { 
-      transform: translateY(0); 
-      opacity: 1; 
-    }
-    .banner-content { 
-      display: flex; 
-      align-items: center; 
-      gap: 15px; 
-      flex: 1; 
-      min-width: 300px; 
-    }
-    .banner-content p { 
-      margin: 0; 
-      font-size: 0.95rem; 
-      line-height: 1.5; 
-      max-width: 600px;
-    }
-    .banner-content a { 
-      color: #4CAF50; 
-      text-decoration: underline; 
-      font-weight: 500; 
-      transition: all 0.2s;
-    }
-    .banner-content a:hover {
-      color: #8BC34A;
-    }
-    .banner-buttons { 
-      display: flex; 
-      gap: 12px; 
-      flex-wrap: wrap; 
-      min-width: 250px;
-      justify-content: flex-end;
-    }
-    #accept-cookies { 
-      background: #4CAF50 !important; 
-      border-color: #4CAF50 !important; 
-      padding: 8px 20px;
-      border-radius: 50px;
-      font-weight: 500;
-      transition: all 0.2s;
-    }
-    #accept-cookies:hover {
-      background: #45a049 !important;
-      transform: scale(1.05);
-    }
-    #reject-cookies { 
-      background: #e53935 !important; 
-      border-color: #e53935 !important; 
-      padding: 8px 20px;
-      border-radius: 50px;
-      font-weight: 500;
-      transition: all 0.2s;
-    }
-    #reject-cookies:hover {
-      background: #d32f2f !important;
-      transform: scale(1.05);
-    }
-    .banner-learn { 
-      background: transparent !important; 
-      border: 1px solid rgba(255,255,255,0.5) !important; 
-      color: white !important; 
-      padding: 8px 18px;
-      border-radius: 50px;
-      transition: all 0.2s;
-    }
-    .banner-learn:hover {
-      background: rgba(255,255,255,0.15) !important;
-      border-color: white !important;
-    }
-    
-    @media (max-width: 768px) {
-      .banner-content { 
-        flex-direction: column; 
-        text-align: center; 
-        gap: 12px;
-      }
-      .banner-buttons { 
-        width: 100%; 
-        justify-content: center; 
-        flex-wrap: wrap;
-      }
-      .tools-tabs { 
-        flex-direction: column; 
-      }
-      .tool-tab { 
-        width: 100%; 
-        margin-bottom: 5px; 
-      }
-      .any-btn.alt { 
-        margin-left: 0; 
-        margin-top: 10px; 
-        width: 100%; 
-      }
-      .navbar-nav {
-        margin-top: 15px;
-      }
-      .category-card {
-        margin-bottom: 15px;
-      }
-    }
-    
-    /* Blog post snippet enhancement */
-    .post-snippet::before {
-      content: "❝";
-      font-size: 1.8rem;
-      color: var(--any);
-      opacity: 0.3;
-      position: absolute;
-      margin-left: -15px;
-    }
-    .post-snippet::after {
-      content: "❞";
-      font-size: 1.8rem;
-      color: var(--any);
-      opacity: 0.3;
-      position: absolute;
-      margin-left: 5px;
-    }
+<style>
+:root{--fb:#1877F2;--yt:#FF0000;--tt:#000;--any:#4CAF50;--any-alt:#8BC34A;--shadow:0 4px 15px rgba(0,0,0,.1);--light-purple:#f5f0ff;--purple-border:#d9c2ff}
+body{background-color:#E6D4FF;color:#333;font-family:'Segoe UI',system-ui,sans-serif;padding-top:70px}
+.navbar{box-shadow:0 2px 10px rgba(0,0,0,.08);background:linear-gradient(120deg,#4a1bb5 0%,#2c0a73 100%)!important;transition:all .3s ease}
+.navbar-brand{font-weight:700;font-size:1.4rem;display:flex;align-items:center}
+.navbar-brand i{margin-right:8px;font-size:1.6rem;transition:color .3s ease}
+.navbar-brand i:hover{color:#FFD700!important}
+.nav-link{font-weight:500;position:relative;margin:0 5px;padding:8px 10px!important;border-radius:6px;transition:all .3s ease;color:rgba(255,255,255,.85)!important}
+.nav-link:hover,.nav-link:focus{color:#fff!important;background:rgba(255,255,255,.15)!important;transform:translateY(-1px)}
+.nav-link::after{content:'';position:absolute;bottom:3px;left:50%;width:0;height:2px;background:#fff;border-radius:2px;transition:all .3s ease;transform:translateX(-50%)}
+.nav-link:hover::after{width:70%}
+.nav-link.active{color:#fff!important;background:rgba(255,255,255,.2)!important}
+.tools-section{background:lightblue;border-radius:16px;box-shadow:var(--shadow);padding:25px;margin:30px 0}
+.tool-tab{font-weight:600;padding:10px 15px;border-radius:8px 8px 0 0;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .3s;color:#fff!important}
+.tool-tab.active{background:#fff;color:#000!important;box-shadow:0 -3px 0 var(--current)}
+.tool-panel{display:none;padding-top:20px}
+.tool-panel.active{display:block}
+.tool-btn{color:#fff!important;font-weight:500;padding:10px 20px;border-radius:8px;transition:all .2s;box-shadow:0 2px 5px rgba(0,0,0,.15)}
+.tool-btn:hover{transform:translateY(-1px);box-shadow:0 4px 8px rgba(0,0,0,.2)}
+.fb-btn{background-color:var(--fb)!important;border-color:var(--fb)!important}
+.yt-btn{background-color:var(--yt)!important;border-color:var(--yt)!important}
+.tt-btn{background-color:var(--tt)!important;border-color:var(--tt)!important;color:#fff!important}
+.any-btn{background-color:var(--any)!important;border-color:var(--any)!important}
+.any-btn.alt{background-color:var(--any-alt)!important;border-color:var(--any-alt)!important;margin-left:10px}
+.disclaimer{font-size:.85rem;color:#6c757d;margin-top:15px;padding-top:12px;border-top:1px dashed #dee2e6;line-height:1.5}
+.cartoon-item{background:var(--light-purple);border:1px solid var(--purple-border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:25px;transition:transform .3s,box-shadow .3s;height:100%;display:flex;flex-direction:column}
+.cartoon-item:hover{transform:translateY(-5px);box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.thumbnail-container{position:relative;padding-top:56.25%;cursor:pointer;background:linear-gradient(135deg,#6a11cb 0%,#2575fc 100%);border-radius:12px 12px 0 0}
+.thumbnail{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.cartoon-item:hover .thumbnail{opacity:.9}
+.play-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.5rem;opacity:0;transition:opacity .3s;border-radius:12px 12px 0 0}
+.cartoon-item:hover .play-overlay{opacity:1}
+.cartoon-title{padding:15px;font-weight:600;min-height:50px;color:#2c0a73;text-align:center;flex-grow:1;display:flex;align-items:center;justify-content:center}
+.category-card{border-radius:16px;padding:30px;color:#fff;text-align:center;box-shadow:var(--shadow);transition:all .4s ease;position:relative;overflow:hidden;height:100%;border:2px solid rgba(255,255,255,.3);margin-bottom:20px}
+.category-card:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 10px 25px rgba(0,0,0,.2);border-color:rgba(255,255,255,.6)}
+.category-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:rgba(255,255,255,.1);transform:rotate(30deg);transition:transform .7s ease}
+.category-card:hover::before{transform:rotate(30deg) translate(30%,30%)}
+.category-card.education{background:linear-gradient(135deg,#11998e,#38ef7d)}
+.category-card.income{background:linear-gradient(135deg,#ff512f,#f09819)}
+.category-card.stories{background:linear-gradient(135deg,#a18cd1,#fbc2eb)}
+.category-icon{font-size:2.8rem;margin-bottom:15px;text-shadow:0 2px 5px rgba(0,0,0,.2)}
+footer{background:linear-gradient(120deg,#1a1a2e 0%,#16213e 100%);color:#aaa;padding:40px 0 20px;margin-top:50px;border-top:1px solid #333}
+.footer-links a{color:#ddd;text-decoration:none;margin:0 15px;transition:color .2s;font-weight:500;display:inline-block;padding:5px 0}
+.footer-links a:hover{color:var(--any);text-decoration:underline}
+.copyright{text-align:center;padding-top:20px;border-top:1px solid #333;font-size:.9rem;color:#bbb}
 
-	  /* RESPONSIVE ADS FIX */
-.ad-responsive {
-  width: 100%;
-  max-width: 100%;
-  overflow: hidden;
-  text-align: center;
-}
+/* GAMES */
+.creative-card{background:rgba(255,255,255,.05);border:5px solid rgba(255,255,255,.1);color:#000;transition:.4s}
+.creative-card:hover{transform:translateY(-10px);box-shadow:0 0 25px rgba(0,255,255,.4)}
 
-.ad-responsive iframe {
-  max-width: 100% !important;
-  height: auto !important;
-}
-	  
-  </style>
+/* COOKIE BANNER */
+.cookie-banner{position:fixed;bottom:20px;left:20px;right:20px;background:linear-gradient(120deg,#2c0a73 0%,#4a1bb5 100%);color:#fff;padding:18px 25px;border-radius:14px;box-shadow:0 -5px 25px rgba(0,0,0,.35);z-index:9999;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;transform:translateY(100px);opacity:0;transition:all .5s cubic-bezier(.175,.885,.32,1.275);max-width:900px;margin:0 auto;border:1px solid rgba(255,255,255,.2)}
+.cookie-banner.show{transform:translateY(0);opacity:1}
+.banner-content{display:flex;align-items:center;gap:15px;flex:1;min-width:300px}
+.banner-content p{margin:0;font-size:.95rem;line-height:1.5;max-width:600px}
+.banner-content a{color:#4CAF50;text-decoration:underline;font-weight:500;transition:all .2s}
+.banner-content a:hover{color:#8BC34A}
+.banner-buttons{display:flex;gap:12px;flex-wrap:wrap;min-width:250px;justify-content:flex-end}
+#accept-cookies{background:#4CAF50!important;border-color:#4CAF50!important;padding:8px 20px;border-radius:50px;font-weight:500;transition:all .2s}
+#accept-cookies:hover{background:#45a049!important;transform:scale(1.05)}
+#reject-cookies{background:#e53935!important;border-color:#e53935!important;padding:8px 20px;border-radius:50px;font-weight:500;transition:all .2s}
+#reject-cookies:hover{background:#d32f2f!important;transform:scale(1.05)}
+.banner-learn{background:transparent!important;border:1px solid rgba(255,255,255,.5)!important;color:#fff!important;padding:8px 18px;border-radius:50px;transition:all .2s}
+.banner-learn:hover{background:rgba(255,255,255,.15)!important;border-color:#fff!important}
+@media (max-width:768px){
+.banner-content{flex-direction:column;text-align:center;gap:12px}
+.banner-buttons{width:100%;justify-content:center;flex-wrap:wrap}
+.tools-tabs{flex-direction:column}
+.tool-tab{width:100%;margin-bottom:5px}
+.any-btn.alt{margin-left:0;margin-top:10px;width:100%}
+.navbar-nav{margin-top:15px}
+.category-card{margin-bottom:15px}}
+
+/* RESPONSIVE ADS */
+.ad-responsive{width:100%;max-width:100%;overflow:hidden;text-align:center}
+.ad-responsive iframe{max-width:100%!important;height:auto!important}
+
+/* DARK CREATIVE UNIVERSE */
+.dcu{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;margin:0 0 40px;padding:clamp(28px,5vw,56px);background:#050712;color:#e6ebff;border:1px solid rgba(90,150,255,.28);font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif}
+.dcu::before{content:"";position:absolute;inset:-50%;z-index:-1;background:radial-gradient(1.5px 1.5px at 20px 30px,#9fc2ff,transparent),radial-gradient(1px 1px at 90px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 150px 20px,#5b9bff,transparent),radial-gradient(1px 1px at 60px 140px,#cfe0ff,transparent),radial-gradient(60% 50% at 70% 30%,rgba(40,110,255,.28),transparent 70%);background-size:180px 180px,180px 180px,180px 180px,180px 180px,100% 100%;animation:dcuDrift 90s linear infinite}
+@keyframes dcuDrift{to{transform:translate3d(-180px,-180px,0)}}
+.dcu-hero{display:flex;align-items:center;gap:clamp(18px,4vw,40px);flex-wrap:wrap}
+.dcu-mark{flex:0 0 auto;width:clamp(92px,16vw,140px);height:auto;filter:drop-shadow(0 0 18px rgba(60,130,255,.65))}
+.dcu-copy{flex:1 1 300px;min-width:0}
+.dcu h2{margin:0 0 10px;font-size:clamp(1.7rem,4vw,2.7rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:#fff}
+.dcu-tag{margin:0 0 22px;max-width:56ch;font-size:1.05rem;line-height:1.6;color:#b8c4ee}
+.dcu-cta{display:inline-block;padding:12px 26px;border-radius:999px;background:#2f7bff;color:#fff!important;font-weight:700;text-decoration:none!important;box-shadow:0 0 0 0 rgba(47,123,255,.6);transition:box-shadow .25s,transform .2s}
+.dcu-cta:hover,.dcu-cta:focus-visible{transform:translateY(-2px);box-shadow:0 0 28px 4px rgba(47,123,255,.55)}
+.dcu-sub{margin:34px 0 14px;font-size:1rem;font-weight:500;color:#9db0e6}
+.dcu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.dcu-card{display:flex;flex-direction:column;overflow:hidden;border-radius:14px;background:#0c1024;border:1px solid rgba(110,150,255,.18);color:inherit!important;text-decoration:none!important;transition:border-color .25s,box-shadow .25s}
+.dcu-card:hover,.dcu-card:focus-visible{border-color:#3d86ff;box-shadow:0 0 24px rgba(47,123,255,.35)}
+.dcu-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0a1030}
+.dcu-card span{padding:12px 14px 4px;font-weight:700;line-height:1.35;color:#fff}
+.dcu-card small{padding:0 14px 14px;color:#7f90c8}
+.dcu-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.dcu-chips a{padding:6px 14px;border-radius:999px;border:1px solid rgba(110,150,255,.35);color:#b8c4ee!important;font-size:.85rem;text-decoration:none!important;transition:background .2s,color .2s}
+.dcu-chips a:hover{background:#2f7bff;color:#fff!important}
+.dcu a:focus-visible{outline:2px solid #9fc2ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.dcu::before{animation:none}.dcu-cta,.dcu-card{transition:none}}
+</style>
 </head>
 <body>
-  <!-- Navbar -->
-  <nav class='navbar navbar-expand-lg navbar-dark fixed-top'>
-    <div class='container'>
-      <a class='navbar-brand' href=#>
-        <i class='fas fa-cloud-moon'></i>
-        <span>MediaSnag</span>
-      </a>
-      <button class='navbar-toggler' type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav'>
-        <span class='navbar-toggler-icon'></span>
-      </button>
-      <div class='collapse navbar-collapse' id='navbarNav'>
-        <ul class='navbar-nav ms-auto'>
-          <li class='nav-item'><a class='nav-link active' href=#>Home</a></li>
 
-<li class='nav-item'>
-  <a class='nav-link'
-     href='https://balancedsuppercreed.com/qcnbrr2a3?key=7c533623cd4d29af42e28bab1fbfbed2'
-     onclick="window.open('https://digital-afterlife-wd.blogspot.com/search/label/Learn%20in%20English?&max-results=5','_blank')">
-     Education
-  </a>
-</li>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <i class="fas fa-cloud-moon"></i>
+      <span>MediaSnag</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
 
-<li class='nav-item'>
-  <a class='nav-link'
-     href='https://balancedsuppercreed.com/qcnbrr2a3?key=7c533623cd4d29af42e28bab1fbfbed2'
-     onclick="window.open('https://digital-afterlife-wd.blogspot.com/search/label/Learn%20in%20Sinhala?&max-results=5','_blank')">
-     Income
-  </a>
-</li>
+        <li class="nav-item">
+          <a class="nav-link"
+             href="https://balancedsuppercreed.com/qcnbrr2a3?key=7c533623cd4d29af42e28bab1fbfbed2"
+             onclick="window.open('https://digital-afterlife-wd.blogspot.com/search/label/Learn%20in%20English?&max-results=5','_blank')">
+             Education
+          </a>
+        </li>
 
-<li class='nav-item'>
-  <a class='nav-link'
-     href='https://balancedsuppercreed.com/qcnbrr2a3?key=7c533623cd4d29af42e28bab1fbfbed2'
-     onclick="window.open('https://midnight-fiction-wd.blogspot.com/search/label/Series?&max-results=5','_blank')">
-     Stories
-  </a>
-</li>
-			
-        </ul>
-      </div>
-    </div>
-  </nav>
+        <li class="nav-item">
+          <a class="nav-link"
+             href="https://balancedsuppercreed.com/qcnbrr2a3?key=7c533623cd4d29af42e28bab1fbfbed2"
+             onclick="window.open('https://digital-afterlife-wd.blogspot.com/search/label/Learn%20in%20Sinhala?&max-results=5','_blank')">
+             Income
+          </a>
+        </li>
 
-
-
-
-  <div class='container py-4'>
-    <!-- Homepage-only sections -->
-    <b:if cond='view.isHomepage'>
-      <!-- Categories Grid (NOW FIRST) -->
-      <section class='mb-5'>
-        <h2 class='text-center mb-4' style='color: #2c0a73; font-weight: 700;'>
-          <i class='fas fa-book-open me-2'></i>Explore Our World
-        </h2>
-        <div class='row g-4'>
-          <div class='col-md-4'>
-            <a href='https://balancedsuppercreed.com/qcnbrr2a3?key=7c533623cd4d29af42e28bab1fbfbed2' class='category-card education text-decoration-none d-block h-100'
-			onclick="window.open('https://digital-afterlife-wd.blogspot.com/','_blank')">
-              <div class='category-icon'><i class='fas fa-graduation-cap'></i></div>
-              <h3 class='h4 mb-2'>Education Hub</h3>
-              <p>Learning resources & tutorials to grow your skills</p>
-            </a>
-          </div>
-          <div class='col-md-4'>
-            <a href='https://balancedsuppercreed.com/qcnbrr2a3?key=7c533623cd4d29af42e28bab1fbfbed2' class='category-card income text-decoration-none d-block h-100' 
-			onclick="window.open('https://www.youtube.com/watch?v=jJz_K_mjrqU&list=PLX3QjpLjVO1o&index=1','_blank')">
-              <div class='category-icon'><i class='fas fa-wallet'></i></div>
-              <h3 class='h4 mb-2'>Income Streams</h3>
-              <p>Proven methods to build passive income online</p>
-            </a>
-          </div>
-          <div class='col-md-4'>
-            <a href='https://balancedsuppercreed.com/qcnbrr2a3?key=7c533623cd4d29af42e28bab1fbfbed2' class='category-card stories text-decoration-none d-block h-100' 
-			onclick="window.open('https://midnight-fiction-wd.blogspot.com/','_blank')">
-              <div class='category-icon'><i class='fas fa-magic'></i></div>
-              <h3 class='h4 mb-2'>Story Garden</h3>
-              <p>Magical tales and adventures for all ages</p>
-            </a>
-          </div>
-        </div>
-      </section>
-
-
-<!-- Native Banner Ads (4:1) -->
-		<script async="async" data-cfasync="false" src="https://balancedsuppercreed.com/8cc67793add873587011fd1ac31da600/invoke.js"></script>
-        <div id="container-8cc67793add873587011fd1ac31da600"></div>
-	
-		
-      <!-- Tools Section (NOW SECOND) -->
-      <section class='tools-section mb-5'>
-        <h2 class='text-center mb-4' style='color: #2c0a73; font-weight: 700;'>
-          <i class='fas fa-download me-2'></i>Universal Video Downloader
-        </h2>
-        <div class='tools-container'>
-          <!-- Tabs -->
-          <ul class='nav nav-tabs mb-4' id='toolTabs'>
-            <li class='nav-item'><a class='nav-link tool-tab active fb-tab' data-bs-toggle='tab' href='#fbPanel' style='--current:var(--fb); background: var(--fb);'><i class='fab fa-facebook-f me-1'></i> Facebook</a></li>
-            <li class='nav-item'><a class='nav-link tool-tab yt-tab' data-bs-toggle='tab' href='#ytPanel' style='--current:var(--yt); background: var(--yt);'><i class='fab fa-youtube me-1'></i> YouTube</a></li>
-            <li class='nav-item'><a class='nav-link tool-tab tt-tab' data-bs-toggle='tab' href='#ttPanel' style='--current:var(--tt); background: var(--tt);'><i class='fab fa-tiktok me-1'></i> TikTok/IG</a></li>
-            <li class='nav-item'><a class='nav-link tool-tab any-tab' data-bs-toggle='tab' href='#anyPanel' style='--current:var(--any); background: var(--any);'><i class='fas fa-globe me-1'></i> Any Site</a></li>
-          </ul>
-          
-          <!-- Tab Content -->
-          <div class='tab-content'>
-            <!-- Facebook -->
-            <div class='tab-pane fade show active' id='fbPanel'>
-              <input type='url' class='form-control mb-3' placeholder='Paste Facebook Reels/Video URL (Public)' id='fb-url'/>
-              <button class='btn tool-btn fb-btn w-100' data-base='https://fdownloader.net/?url='>
-                <i class='fas fa-download me-2'></i>Download via FDownloader
-              </button>
-              <p class='disclaimer mt-3'>⚠️ Works for PUBLIC Facebook content only. We redirect to FDownloader.net. Ensure you have rights to download. <a href='terms.html' style='color: #e53935;'>Terms apply</a>.</p>
-            </div>
-            
-            <!-- YouTube -->
-            <div class='tab-pane fade' id='ytPanel'>
-              <input type='url' class='form-control mb-3' placeholder='Paste YouTube Video URL' id='yt-url'/>
-              <button class='btn tool-btn yt-btn w-100' data-base='https://en1.savefrom.net/1-youtube-video-downloader-13sg/?url='>
-                <i class='fas fa-download me-2'></i>Download via SaveFrom
-              </button>
-              <p class='disclaimer mt-3'>⚠️ Redirects to SaveFrom.net. For personal use only. Respect copyright. <a href='terms.html' style='color: #e53935;'>Terms apply</a>.</p>
-            </div>
-            
-            <!-- TikTok/Instagram -->
-            <div class='tab-pane fade' id='ttPanel'>
-              <input type='url' class='form-control mb-3' placeholder='Paste TikTok or Instagram URL' id='tt-url'/>
-              <button class='btn tool-btn tt-btn w-100' data-base='https://en1.savefrom.net/16xF/?url='>
-                <i class='fas fa-download me-2'></i>Download via SaveFrom
-              </button>
-              <p class='disclaimer mt-3'>⚠️ Works for PUBLIC TikTok/Instagram content. Redirects to SaveFrom.net. <a href='terms.html' style='color: #e53935;'>Terms apply</a>.</p>
-            </div>
-            
-            <!-- Any Site -->
-            <div class='tab-pane fade' id='anyPanel'>
-              <input type='url' class='form-control mb-3' placeholder='Paste any video URL (e.g., Twitter, Dailymotion)' id='any-url'/>
-              <div class='d-flex flex-wrap gap-2 mt-2'>
-                <button class='btn tool-btn any-btn flex-grow-1' data-base='https://9xbuddy.site/?url='>
-                  <i class='fas fa-download me-1'></i>9xBuddy
-                </button>
-                <button class='btn tool-btn any-btn alt flex-grow-1' data-base='https://www.savethevideo.com/?url='>
-                  <i class='fas fa-download me-1'></i>SaveTheVideo
-                </button>
-              </div>
-              <p class='disclaimer mt-3'>⚠️ Two fallback options. Works best with PUBLIC videos. We do not host content. <a href='terms.html' style='color: #e53935;'>Terms apply</a>.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-<!-- Banner Ads (468x60) -->
-	<center>
-	<div class="ad-responsive">
-	<script>
-  atOptions = {
-    'key' : '25bba3210c3675ec58b03bfa976686b3',
-    'format' : 'iframe',
-    'height' : 60,
-    'width' : 468,
-    'params' : {}
-  };
-</script>
-<script src="https://balancedsuppercreed.com/25bba3210c3675ec58b03bfa976686b3/invoke.js"></script>
-</div>
-</center>
-
-<!-- ===== PERMANENT GAMES SECTION ===== -->
-<section class='games-section'>
-  <div class='container text-center'>
-
-    <h2 class='text-center mb-4' style='color: #2c0a73; font-weight: 700;'>
-          <i class='fas fa-puzzle-piece me-2'></i>HTML Interactive Games
-        </h2>
-
-    <div class='row justify-content-center g-4'>
-
-      <!-- STAR TRAIL -->
-      <div class='col-lg-4 col-md-6'>
-        <div class='card creative-card'>
-          <img class='card-img-top' src='https://vskbandara.github.io/my-portfolio-site/images/star-trail.png?raw=true/400x200'/>
-          <div class='card-body'>
-            <h5>Star Trail</h5>
-            <p>Navigate glowing star paths and dodge cosmic obstacles.</p>
-            <a class='btn btn-outline-info' href='https://startrail-wd.blogspot.com/' target='_blank'>Play Game</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- SILENT FOOTSTEPS -->
-      <div class='col-lg-4 col-md-6'>
-        <div class='card creative-card'>
-          <img class='card-img-top' src='https://vskbandara.github.io/my-portfolio-site/images/silent-footsteps.png?raw=true/400x200'/>
-          <div class='card-body'>
-            <h5>Silent Footsteps</h5>
-            <p>Stealth-based game challenging patience and strategy.</p>
-            <a class='btn btn-outline-info' href='https://silent-footsteps-wd.blogspot.com/' target='_blank'>Play Game</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- BRAIN BOOST -->
-      <div class='col-lg-4 col-md-6'>
-        <div class='card creative-card'>
-          <img class='card-img-top' src='https://vskbandara.github.io/my-portfolio-site/images/brain-boost.png?raw=true/400x200'/>
-          <div class='card-body'>
-            <h5>Brain Boost</h5>
-            <p>Puzzle game improving memory, thinking speed and logic skills.</p>
-            <a class='btn btn-outline-info' href='https://brainboost-wd.blogspot.com/' target='_blank'>Play Game</a>
-          </div>
-        </div>
-      </div>
-
+        <li class="nav-item">
+          <a class="nav-link"
+             href="https://balancedsuppercreed.com/qcnbrr2a3?key=7c533623cd4d29af42e28bab1fbfbed2"
+             onclick="window.open('https://midnight-fiction-wd.blogspot.com/search/label/Series?&max-results=5','_blank')">
+             Stories
+          </a>
+        </li>
+      </ul>
     </div>
   </div>
-</section>
+</nav>
 
-	<br>
-	<br>
-	<!-- Banner 728x90px -->
-	<center>
-	<div class="ad-responsive">
-	<script>
-  atOptions = {
-    'key' : '9af3aba0f980f36b5962eecc680ef886',
-    'format' : 'iframe',
-    'height' : 90,
-    'width' : 728,
-    'params' : {}
-  };
-</script>
-<script src="https://balancedsuppercreed.com/9af3aba0f980f36b5962eecc680ef886/invoke.js"></script>
-</div>
-</center>
-		
-      <!-- Cartoon Dashboard (NOW THIRD) -->
-      <section class='mb-5'>
-        <h2 class='text-center mb-4' style='color: #2c0a73; font-weight: 700;'>
-          <i class='fas fa-tv me-2'></i>My Cartoon Collection
-        </h2>
-        <div class='row' id='cartoonGrid' data-youtube-ids='dbNXOVLeanI,jGui-CrBXlY,Co7zZ8uR6FM,UOSlE6ZAxX4,9lBFokxDQRA,Fs2H39vGBzk'>
-          <div class='col-12 text-center py-5'>
-            <div class='spinner-border text-purple' role='status' style='width: 3rem; height: 3rem; border-width: 4px;'>
-              <span class='visually-hidden'>Loading cartoons...</span>
-            </div>
-            <p class='mt-3 text-muted'>Bringing magical stories to your screen...</p>
-          </div>
-        </div>
-      </section>
-    </b:if>
+<main class="container py-4">
 
-	  
-    <!-- Blog Posts Section -->
-    <section class='blog-posts'>
-      <b:if cond='!view.isHomepage'>
-        <h2 class='text-center mb-4 pb-3' style='color: #2c0a73; border-bottom: 2px solid var(--purple-border); padding-bottom: 15px;'>
-          <i class='fas fa-newspaper me-2'></i>Latest Articles
-        </h2>
-      </b:if>
-      <b:loop values='posts' var='post'>
-        <article class='post-card'>
-          <div class='post-body'>
-            <h2 class='h3 mb-3'>
-			<a href='https://www.youtube.com/watch?v=EbOXbeLdMCw&list=PLLy465VcIjkQ&index=2' class='text-decoration-none text-dark' target='_blank'>
-                The Art of Balance: Top 6 tips for Enjoy Work and Life 
-              </a>
-            </h2>
-            <b:if cond='post.snippet'>
-              <p class='post-snippet mb-3'>
-                Get ready to transform your daily routine with simple and powerful tips to master the art of work–life balance. 
-              </p>
-              <a href='https://www.youtube.com/watch?v=1s5ohgCLROk&list=PLXtBwNLGQ_n2ngvt55mHHEBKVhKpTqVMb&index=1' class='read-more-btn' target='_blank'>
-                <i class='fas fa-book-open me-1'></i>Watch Education Videos
-              </a>
-            <b:else/></br>
-              <div class='mb-3'>Contents created by White Devil. Animations That Teach & Entertain.</div>
-            </b:if>
-            <b:if cond='post.labels'>
-              <div class='d-flex flex-wrap mt-3 pt-2 border-top'>
-                <b:loop values='post.labels' var='label'>
-                  <span class='label-badge'>Tech Animation</span> <span class='label-badge'>Education</span> <span class='label-badge'>Insights & Fun</span>
-                </b:loop>
-              </div>
-            </b:if>
-          </div>
-        </article>
-      </b:loop>
-    </section>
-
-	  
-    <!-- Purpose Explanation Section (Only on Homepage) -->
-    <b:if cond='view.isHomepage'>
-      <section class='mb-5 mt-4 p-4' style='background: var(--light-purple); border-radius: 16px; border: 1px solid var(--purple-border);'>
-        <h3 class='text-center mb-4' style='color: #2c0a73;'><i class='fas fa-lightbulb me-2'></i>How This Works</h3>
-        <div class='row text-center'>
-          <div class='col-md-4 mb-4'>
-            <div class='p-3'>
-              <div class='bg-white d-inline-block p-3 rounded-circle mb-3' style='box-shadow: var(--shadow);'>
-                <i class='fas fa-search fa-2x' style='color: var(--any);'></i>
-              </div>
-              <h5>Find Content</h5>
-              <p class='text-muted'>Browse our categories or use the search function to discover videos and articles</p>
-            </div>
-          </div>
-          <div class='col-md-4 mb-4'>
-            <div class='p-3'>
-              <div class='bg-white d-inline-block p-3 rounded-circle mb-3' style='box-shadow: var(--shadow);'>
-                <i class='fas fa-download fa-2x' style='color: var(--fb);'></i>
-              </div>
-              <h5>Download Videos</h5>
-              <p class='text-muted'>Use our safe tools to download public videos from social platforms for offline viewing</p>
-            </div>
-          </div>
-          <div class='col-md-4 mb-4'>
-            <div class='p-3'>
-              <div class='bg-white d-inline-block p-3 rounded-circle mb-3' style='box-shadow: var(--shadow);'>
-                <i class='fas fa-book fa-2x' style='color: var(--yt);'></i>
-              </div>
-              <h5>Enjoy Stories</h5>
-              <p class='text-muted'>Read our articles or watch cartoons directly on the site - no downloads needed!</p>
-            </div>
-          </div>
-        </div>
-        <div class='alert alert-info mt-4 mb-0' style='background: rgba(76, 175, 80, 0.1); border-left: 4px solid var(--any);'>
-          <i class='fas fa-info-circle me-2'></i>
-          <strong>Note:</strong> The "Read More" links take you to full articles on this blog. If you see a blank page, it means that specific post hasn't been published yet. We're constantly adding new content!
-        </div>
-      </section>
-    </b:if>
-  </div>
-
-
-  <!-- Footer -->
-  <footer>
-    <div class='container'>
-      <div class='text-center mb-4'>
-        <div class='footer-links'>
-          <a href='terms.html'><i class='fas fa-file-contract me-1'></i>Terms</a>
-          <a href='privacy.html'><i class='fas fa-shield-alt me-1'></i>Privacy</a>
-          <a href='disclaimer.html'><i class='fas fa-exclamation-triangle me-1'></i>Disclaimer</a>
-          <a href='contact.html'><i class='fas fa-envelope me-1'></i>Contact</a>
-        </div>
+  <!-- Categories Grid -->
+  <section class="mb-5">
+    <h2 class="text-center mb-4" style="color:#2c0a73;font-weight:700;">
+      <i class="fas fa-book-open me-2"></i>Explore Our World
+    </h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <a href="https://balancedsuppercreed.com/qcnbrr2a3?key=7c533623cd4d29af42e28bab1fbfbed2" class="category-card education text-decoration-none d-block h-100"
+           onclick="window.open('https://digital-afterlife-wd.blogspot.com/','_blank')">
+          <div class="category-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3 class="h4 mb-2">Education Hub</h3>
+          <p>Learning resources &amp; tutorials to grow your skills</p>
+        </a>
       </div>
-      <div class='copyright'>
-        &copy; <script>document.write(new Date().getFullYear())</script> <blog.title/>. All rights reserved.<br/>
-        <span class='mt-2 d-block'>Tools redirect to trusted third-party services. Users are responsible for content usage per platform terms.</span>
+      <div class="col-md-4">
+        <a href="https://balancedsuppercreed.com/qcnbrr2a3?key=7c533623cd4d29af42e28bab1fbfbed2" class="category-card income text-decoration-none d-block h-100"
+           onclick="window.open('https://www.youtube.com/watch?v=jJz_K_mjrqU&list=PLX3QjpLjVO1o&index=1','_blank')">
+          <div class="category-icon"><i class="fas fa-wallet"></i></div>
+          <h3 class="h4 mb-2">Income Streams</h3>
+          <p>Proven methods to build passive income online</p>
+        </a>
       </div>
-    </div>
-  </footer>
-
-  <!-- Cookie Consent Banner (FIXED LOGIC) -->
-  <div id='cookie-banner' class='cookie-banner'>
-    <div class='banner-content'>
-      <div class='d-flex align-items-center'>
-        <i class='fas fa-cookie-bite fa-2x me-3' style='color: #FFD700;'></i>
-        <p class='mb-0'>
-          We use essential cookies to ensure site functionality. By continuing, you agree to our 
-          <a href='privacy.html' class='fw-bold'>Privacy Policy</a>. 
-          <span class='d-block d-md-inline mt-1 mt-md-0 ms-md-1'>
-            <small>(No tracking cookies without consent)</small>
-          </span>
-        </p>
-      </div>
-      <div class='banner-buttons'>
-        <button id='accept-cookies' class='btn btn-sm'>
-          <i class='fas fa-check-circle me-1'></i>Accept Essential Cookies
-        </button>
-        <button id='reject-cookies' class='btn btn-sm'>
-          <i class='fas fa-times-circle me-1'></i>Reject Non-Essential
-        </button>
-        <a href='privacy.html' class='btn btn-sm banner-learn'>
-          <i class='fas fa-info-circle me-1'></i>Cookie Settings
+      <div class="col-md-4">
+        <a href="https://balancedsuppercreed.com/qcnbrr2a3?key=7c533623cd4d29af42e28bab1fbfbed2" class="category-card stories text-decoration-none d-block h-100"
+           onclick="window.open('https://midnight-fiction-wd.blogspot.com/','_blank')">
+          <div class="category-icon"><i class="fas fa-magic"></i></div>
+          <h3 class="h4 mb-2">Story Garden</h3>
+          <p>Magical tales and adventures for all ages</p>
         </a>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Bootstrap JS Bundle -->
-  <script src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js'></script>
-  
-  <!-- Critical App Logic -->
-  <script>
-    // <![CDATA[
-    document.addEventListener('DOMContentLoaded', function() {
-      // Tool redirect logic
-      document.querySelectorAll('.tool-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-          const base = this.dataset.base;
-          const input = this.closest('.tab-pane').querySelector('input[type="url"]');
-          const urlVal = input.value.trim();
-          
-          if (!urlVal) {
-            alert('⚠️ Please enter a video URL');
-            input.focus();
-            return;
-          }
-          
-          try {
-            new URL(urlVal);
-            // Clean URL - remove spaces and validate
-            const cleanUrl = urlVal.replace(/\s+/g, '');
-            window.location.href = base + encodeURIComponent(cleanUrl);
-          } catch (e) {
-            alert('⚠️ Invalid URL format. Please check and try again.');
-            input.focus();
-          }
+  <!-- Native Banner Ads (4:1) -->
+  <script async="async" data-cfasync="false" src="https://balancedsuppercreed.com/8cc67793add873587011fd1ac31da600/invoke.js"></script>
+  <div id="container-8cc67793add873587011fd1ac31da600"></div>
+
+  <!-- Tools Section -->
+  <section class="tools-section mb-5">
+    <h2 class="text-center mb-4" style="color:#2c0a73;font-weight:700;">
+      <i class="fas fa-download me-2"></i>Universal Video Downloader
+    </h2>
+    <div class="tools-container">
+      <ul class="nav nav-tabs mb-4" id="toolTabs">
+        <li class="nav-item"><a class="nav-link tool-tab active fb-tab" data-bs-toggle="tab" href="#fbPanel" style="--current:var(--fb);background:var(--fb);"><i class="fab fa-facebook-f me-1"></i> Facebook</a></li>
+        <li class="nav-item"><a class="nav-link tool-tab yt-tab" data-bs-toggle="tab" href="#ytPanel" style="--current:var(--yt);background:var(--yt);"><i class="fab fa-youtube me-1"></i> YouTube</a></li>
+        <li class="nav-item"><a class="nav-link tool-tab tt-tab" data-bs-toggle="tab" href="#ttPanel" style="--current:var(--tt);background:var(--tt);"><i class="fab fa-tiktok me-1"></i> TikTok/IG</a></li>
+        <li class="nav-item"><a class="nav-link tool-tab any-tab" data-bs-toggle="tab" href="#anyPanel" style="--current:var(--any);background:var(--any);"><i class="fas fa-globe me-1"></i> Any Site</a></li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Facebook -->
+        <div class="tab-pane fade show active" id="fbPanel">
+          <input type="url" class="form-control mb-3" placeholder="Paste Facebook Reels/Video URL (Public)" id="fb-url">
+          <button class="btn tool-btn fb-btn w-100" data-base="https://fdownloader.net/?url=">
+            <i class="fas fa-download me-2"></i>Download via FDownloader
+          </button>
+          <p class="disclaimer mt-3">⚠️ Works for PUBLIC Facebook content only. We redirect to FDownloader.net. Ensure you have rights to download. <a href="terms.html" style="color:#e53935;">Terms apply</a>.</p>
+        </div>
+
+        <!-- YouTube -->
+        <div class="tab-pane fade" id="ytPanel">
+          <input type="url" class="form-control mb-3" placeholder="Paste YouTube Video URL" id="yt-url">
+          <button class="btn tool-btn yt-btn w-100" data-base="https://en1.savefrom.net/1-youtube-video-downloader-13sg/?url=">
+            <i class="fas fa-download me-2"></i>Download via SaveFrom
+          </button>
+          <p class="disclaimer mt-3">⚠️ Redirects to SaveFrom.net. For personal use only. Respect copyright. <a href="terms.html" style="color:#e53935;">Terms apply</a>.</p>
+        </div>
+
+        <!-- TikTok/Instagram -->
+        <div class="tab-pane fade" id="ttPanel">
+          <input type="url" class="form-control mb-3" placeholder="Paste TikTok or Instagram URL" id="tt-url">
+          <button class="btn tool-btn tt-btn w-100" data-base="https://en1.savefrom.net/16xF/?url=">
+            <i class="fas fa-download me-2"></i>Download via SaveFrom
+          </button>
+          <p class="disclaimer mt-3">⚠️ Works for PUBLIC TikTok/Instagram content. Redirects to SaveFrom.net. <a href="terms.html" style="color:#e53935;">Terms apply</a>.</p>
+        </div>
+
+        <!-- Any Site -->
+        <div class="tab-pane fade" id="anyPanel">
+          <input type="url" class="form-control mb-3" placeholder="Paste any video URL (e.g., Twitter, Dailymotion)" id="any-url">
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            <button class="btn tool-btn any-btn flex-grow-1" data-base="https://9xbuddy.site/?url=">
+              <i class="fas fa-download me-1"></i>9xBuddy
+            </button>
+            <button class="btn tool-btn any-btn alt flex-grow-1" data-base="https://www.savethevideo.com/?url=">
+              <i class="fas fa-download me-1"></i>SaveTheVideo
+            </button>
+          </div>
+          <p class="disclaimer mt-3">⚠️ Two fallback options. Works best with PUBLIC videos. We do not host content. <a href="terms.html" style="color:#e53935;">Terms apply</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner Ads (468x60) -->
+  <center>
+    <div class="ad-responsive">
+      <script>
+        atOptions = {'key':'25bba3210c3675ec58b03bfa976686b3','format':'iframe','height':60,'width':468,'params':{}};
+      </script>
+      <script src="https://balancedsuppercreed.com/25bba3210c3675ec58b03bfa976686b3/invoke.js"></script>
+    </div>
+  </center>
+
+  <!-- Games Section -->
+  <section class="games-section">
+    <div class="container text-center">
+      <h2 class="text-center mb-4" style="color:#2c0a73;font-weight:700;">
+        <i class="fas fa-puzzle-piece me-2"></i>HTML Interactive Games
+      </h2>
+      <div class="row justify-content-center g-4">
+
+        <div class="col-lg-4 col-md-6">
+          <div class="card creative-card">
+            <img class="card-img-top" alt="Star Trail game" src="https://vskbandara.github.io/my-portfolio-site/images/star-trail.png?raw=true/400x200">
+            <div class="card-body">
+              <h5>Star Trail</h5>
+              <p>Navigate glowing star paths and dodge cosmic obstacles.</p>
+              <a class="btn btn-outline-info" href="https://startrail-wd.blogspot.com/" target="_blank" rel="noopener">Play Game</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="card creative-card">
+            <img class="card-img-top" alt="Silent Footsteps game" src="https://vskbandara.github.io/my-portfolio-site/images/silent-footsteps.png?raw=true/400x200">
+            <div class="card-body">
+              <h5>Silent Footsteps</h5>
+              <p>Stealth-based game challenging patience and strategy.</p>
+              <a class="btn btn-outline-info" href="https://silent-footsteps-wd.blogspot.com/" target="_blank" rel="noopener">Play Game</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="card creative-card">
+            <img class="card-img-top" alt="Brain Boost game" src="https://vskbandara.github.io/my-portfolio-site/images/brain-boost.png?raw=true/400x200">
+            <div class="card-body">
+              <h5>Brain Boost</h5>
+              <p>Puzzle game improving memory, thinking speed and logic skills.</p>
+              <a class="btn btn-outline-info" href="https://brainboost-wd.blogspot.com/" target="_blank" rel="noopener">Play Game</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <br><br>
+
+  <!-- Banner 728x90 -->
+  <center>
+    <div class="ad-responsive">
+      <script>
+        atOptions = {'key':'9af3aba0f980f36b5962eecc680ef886','format':'iframe','height':90,'width':728,'params':{}};
+      </script>
+      <script src="https://balancedsuppercreed.com/9af3aba0f980f36b5962eecc680ef886/invoke.js"></script>
+    </div>
+  </center>
+
+  <!-- Cartoon Dashboard -->
+  <section class="mb-5">
+    <h2 class="text-center mb-4" style="color:#2c0a73;font-weight:700;">
+      <i class="fas fa-tv me-2"></i>My Cartoon Collection
+    </h2>
+    <div class="row" id="cartoonGrid" data-youtube-ids="dbNXOVLeanI,jGui-CrBXlY,Co7zZ8uR6FM,UOSlE6ZAxX4,9lBFokxDQRA,Fs2H39vGBzk">
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-purple" role="status" style="width:3rem;height:3rem;border-width:4px;">
+          <span class="visually-hidden">Loading cartoons...</span>
+        </div>
+        <p class="mt-3 text-muted">Bringing magical stories to your screen...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DARK CREATIVE UNIVERSE (replaces the old "Latest Articles" section) -->
+  <section class="dcu" id="dark-creative-universe" aria-labelledby="dcu-title">
+    <div class="dcu-hero">
+      <svg class="dcu-mark" viewBox="0 0 140 140" role="img" aria-label="DCU logo">
+        <defs>
+          <linearGradient id="dcuG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7db4ff"/><stop offset="1" stop-color="#1f5bff"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="132" height="132" rx="28" fill="#070b1f" stroke="url(#dcuG)" stroke-width="3"/>
+        <text x="70" y="86" text-anchor="middle" font-family="Space Grotesk,Segoe UI,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="1" fill="url(#dcuG)">DCU</text>
+      </svg>
+      <div class="dcu-copy">
+        <h2 id="dcu-title">Dark Creative Universe</h2>
+        <p class="dcu-tag">A cinematic digital space dedicated to bold creative experiments.</p>
+        <a class="dcu-cta" href="https://dark-creative-universe.blogspot.com/" target="_blank" rel="noopener">Enter the universe</a>
+      </div>
+    </div>
+
+    <h3 class="dcu-sub">Latest from the universe</h3>
+    <div class="dcu-grid" id="dcu-grid" aria-live="polite">
+      <!-- Static fallback: stays if the feed can't load, so Google always sees a real link -->
+      <a class="dcu-card" href="https://dark-creative-universe.blogspot.com/" target="_blank" rel="noopener">
+        <span>Explore every post on Dark Creative Universe</span>
+        <small>Open the blog</small>
+      </a>
+    </div>
+    <div class="dcu-chips" id="dcu-chips"></div>
+  </section>
+
+  <!-- How This Works -->
+  <section class="mb-5 mt-4 p-4" style="background:var(--light-purple);border-radius:16px;border:1px solid var(--purple-border);">
+    <h3 class="text-center mb-4" style="color:#2c0a73;"><i class="fas fa-lightbulb me-2"></i>How This Works</h3>
+    <div class="row text-center">
+      <div class="col-md-4 mb-4">
+        <div class="p-3">
+          <div class="bg-white d-inline-block p-3 rounded-circle mb-3" style="box-shadow:var(--shadow);"><i class="fas fa-search fa-2x" style="color:var(--any);"></i></div>
+          <h5>Find Content</h5>
+          <p class="text-muted">Browse our categories or use the search function to discover videos and articles</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="p-3">
+          <div class="bg-white d-inline-block p-3 rounded-circle mb-3" style="box-shadow:var(--shadow);"><i class="fas fa-download fa-2x" style="color:var(--fb);"></i></div>
+          <h5>Download Videos</h5>
+          <p class="text-muted">Use our safe tools to download public videos from social platforms for offline viewing</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="p-3">
+          <div class="bg-white d-inline-block p-3 rounded-circle mb-3" style="box-shadow:var(--shadow);"><i class="fas fa-book fa-2x" style="color:var(--yt);"></i></div>
+          <h5>Enjoy Stories</h5>
+          <p class="text-muted">Read our articles or watch cartoons directly on the site - no downloads needed!</p>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-info mt-4 mb-0" style="background:rgba(76,175,80,.1);border-left:4px solid var(--any);">
+      <i class="fas fa-info-circle me-2"></i>
+      <strong>Note:</strong> The "Read More" links take you to full articles on our blogs. If you see a blank page, that specific post hasn't been published yet. We're constantly adding new content!
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="text-center mb-4">
+      <div class="footer-links">
+        <a href="terms.html"><i class="fas fa-file-contract me-1"></i>Terms</a>
+        <a href="privacy.html"><i class="fas fa-shield-alt me-1"></i>Privacy</a>
+        <a href="disclaimer.html"><i class="fas fa-exclamation-triangle me-1"></i>Disclaimer</a>
+        <a href="contact.html"><i class="fas fa-envelope me-1"></i>Contact</a>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; <script>document.write(new Date().getFullYear())</script> MediaSnag. All rights reserved.<br>
+      <span class="mt-2 d-block">Tools redirect to trusted third-party services. Users are responsible for content usage per platform terms.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Cookie Consent Banner -->
+<div id="cookie-banner" class="cookie-banner">
+  <div class="banner-content">
+    <div class="d-flex align-items-center">
+      <i class="fas fa-cookie-bite fa-2x me-3" style="color:#FFD700;"></i>
+      <p class="mb-0">
+        We use essential cookies to ensure site functionality. By continuing, you agree to our
+        <a href="privacy.html" class="fw-bold">Privacy Policy</a>.
+        <span class="d-block d-md-inline mt-1 mt-md-0 ms-md-1"><small>(No tracking cookies without consent)</small></span>
+      </p>
+    </div>
+    <div class="banner-buttons">
+      <button id="accept-cookies" class="btn btn-sm"><i class="fas fa-check-circle me-1"></i>Accept Essential Cookies</button>
+      <button id="reject-cookies" class="btn btn-sm"><i class="fas fa-times-circle me-1"></i>Reject Non-Essential</button>
+      <a href="privacy.html" class="btn btn-sm banner-learn"><i class="fas fa-info-circle me-1"></i>Cookie Settings</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Dark Creative Universe live feed -->
+<script>
+(function () {
+  var BLOG = 'https://dark-creative-universe.blogspot.com';
+  var grid = document.getElementById('dcu-grid');
+  var chips = document.getElementById('dcu-chips');
+  if (!grid) return;
+
+  window.dcuRender = function (data) {
+    var entries = (data.feed && data.feed.entry) || [];
+    if (!entries.length) return;
+    grid.textContent = '';
+    var labels = {};
+    entries.forEach(function (e) {
+      var link = (e.link || []).filter(function (l) { return l.rel === 'alternate'; })[0];
+      if (!link) return;
+      (e.category || []).forEach(function (c) { labels[c.term] = 1; });
+      var a = document.createElement('a');
+      a.className = 'dcu-card'; a.href = link.href; a.target = '_blank'; a.rel = 'noopener';
+      if (e.media$thumbnail && e.media$thumbnail.url) {
+        var img = document.createElement('img');
+        img.src = e.media$thumbnail.url.replace(/\/s\d+(-c)?\//, '/w600-h338-c/');
+        img.alt = ''; img.loading = 'lazy';
+        a.appendChild(img);
+      }
+      var t = document.createElement('span'); t.textContent = e.title.$t; a.appendChild(t);
+      var d = document.createElement('small');
+      d.textContent = new Date(e.published.$t).toLocaleDateString(undefined, {year:'numeric', month:'short', day:'numeric'});
+      a.appendChild(d);
+      grid.appendChild(a);
+    });
+    Object.keys(labels).slice(0, 8).forEach(function (name) {
+      var c = document.createElement('a');
+      c.href = BLOG + '/search/label/' + encodeURIComponent(name);
+      c.target = '_blank'; c.rel = 'noopener'; c.textContent = name;
+      chips.appendChild(c);
+    });
+  };
+
+  var s = document.createElement('script');
+  s.src = BLOG + '/feeds/posts/default?alt=json-in-script&max-results=6&callback=dcuRender';
+  s.async = true;
+  document.head.appendChild(s);
+})();
+</script>
+
+<!-- App logic -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // Tool redirect logic
+  document.querySelectorAll('.tool-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var base = this.dataset.base;
+      var input = this.closest('.tab-pane').querySelector('input[type="url"]');
+      var urlVal = input.value.trim();
+      if (!urlVal) { alert('⚠️ Please enter a video URL'); input.focus(); return; }
+      try {
+        new URL(urlVal);
+        window.location.href = base + encodeURIComponent(urlVal.replace(/\s+/g, ''));
+      } catch (e) {
+        alert('⚠️ Invalid URL format. Please check and try again.');
+        input.focus();
+      }
+    });
+  });
+
+  // Cartoon dashboard
+  var cartoonGrid = document.getElementById('cartoonGrid');
+  if (cartoonGrid) {
+    var videoIds = cartoonGrid.dataset.youtubeIds.split(',');
+    cartoonGrid.innerHTML = '';
+    if (videoIds.length > 0) {
+      videoIds.forEach(function (id) {
+        var cleanId = id.trim();
+        if (!cleanId) return;
+
+        var col = document.createElement('div');
+        col.className = 'col-md-4 col-sm-6 mb-4';
+        var item = document.createElement('div');
+        item.className = 'cartoon-item';
+        item.innerHTML =
+          '<div class="thumbnail-container">' +
+            '<img src="https://img.youtube.com/vi/' + cleanId + '/hqdefault.jpg" alt="Cartoon thumbnail" class="thumbnail">' +
+            '<div class="play-overlay"><i class="fas fa-play"></i></div>' +
+          '</div>' +
+          '<div class="cartoon-title">Loading story...</div>';
+        col.appendChild(item);
+        cartoonGrid.appendChild(col);
+
+        fetch('https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=' + cleanId + '&format=json')
+          .then(function (r) { if (!r.ok) throw new Error('Video not found'); return r.json(); })
+          .then(function (data) { item.querySelector('.cartoon-title').textContent = data.title || 'Cartoon Story'; })
+          .catch(function () {
+            item.querySelector('.cartoon-title').textContent = 'Magical Story';
+            item.querySelector('.thumbnail').src = 'https://via.placeholder.com/320x180/f5f0ff/2c0a73?text=Cartoon+Story';
+          });
+
+        item.addEventListener('click', function () {
+          var embed = document.createElement('div');
+          embed.style.cssText = 'position:relative;padding-top:56.25%;border-radius:12px 12px 0 0;overflow:hidden;';
+          var iframe = document.createElement('iframe');
+          iframe.src = 'https://www.youtube.com/embed/' + cleanId + '?autoplay=1&rel=0';
+          iframe.setAttribute('style', 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;');
+          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+          iframe.setAttribute('allowfullscreen', 'true');
+          embed.appendChild(iframe);
+          var thumb = this.querySelector('.thumbnail-container');
+          if (thumb) thumb.parentNode.replaceChild(embed, thumb);
+          var overlay = this.querySelector('.play-overlay');
+          if (overlay) overlay.style.display = 'none';
         });
       });
-      
-      // Cartoon dashboard (FIXED URL FORMATTING)
-      const cartoonGrid = document.getElementById('cartoonGrid');
-      if (cartoonGrid) {
-        const videoIds = cartoonGrid.dataset.youtubeIds.split(',');
-        cartoonGrid.innerHTML = ''; // Clear loader
-        
-        if (videoIds.length > 0) {
-          videoIds.forEach(id => {
-            // Sanitize ID
-            const cleanId = id.trim();
-            if (!cleanId) return;
-            
-            const col = document.createElement('div');
-            col.className = 'col-md-4 col-sm-6 mb-4';
-            
-            const item = document.createElement('div');
-            item.className = 'cartoon-item';
-            item.innerHTML = `
-              <div class="thumbnail-container">
-                <img src="https://img.youtube.com/vi/${cleanId}/hqdefault.jpg" alt="Cartoon thumbnail" class="thumbnail">
-                <div class="play-overlay"><i class="fas fa-play"></i></div>
-              </div>
-              <div class="cartoon-title">Loading story...</div>
-            `;
-            col.appendChild(item);
-            cartoonGrid.appendChild(col);
-            
-            // Fetch title with error handling
-            fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${cleanId}&format=json`)
-              .then(response => {
-                if (!response.ok) throw new Error('Video not found');
-                return response.json();
-              })
-              .then(data => {
-                item.querySelector('.cartoon-title').textContent = data.title || 'Cartoon Story';
-              })
-              .catch(() => {
-                item.querySelector('.cartoon-title').textContent = 'Magical Story';
-                // Fallback thumbnail on error
-                item.querySelector('.thumbnail').src = 'https://via.placeholder.com/320x180/f5f0ff/2c0a73?text=Cartoon+Story';
-              });
-            
-            // Click to embed (with proper cleanup)
-            item.addEventListener('click', function() {
-              // Create clean embed container
-              const embedContainer = document.createElement('div');
-              embedContainer.style.position = 'relative';
-              embedContainer.style.paddingTop = '56.25%';
-              embedContainer.style.borderRadius = '12px 12px 0 0';
-              embedContainer.style.overflow = 'hidden';
-              
-              const iframe = document.createElement('iframe');
-              iframe.src = `https://www.youtube.com/embed/${cleanId}?autoplay=1&rel=0`;
-              iframe.setAttribute('style', 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;');
-              iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
-              iframe.setAttribute('allowfullscreen', 'true');
-              
-              embedContainer.appendChild(iframe);
-              
-              // Replace thumbnail container
-              const thumbContainer = this.querySelector('.thumbnail-container');
-              thumbContainer.parentNode.replaceChild(embedContainer, thumbContainer);
-              
-              // Hide play overlay
-              const overlay = this.querySelector('.play-overlay');
-              if (overlay) overlay.style.display = 'none';
-            });
-          });
-        } else {
-          cartoonGrid.innerHTML = `<div class='col-12 text-center py-5'><div class='alert alert-warning'>No cartoons available at the moment. Check back soon!</div></div>`;
-        }
-      }
-      
-      // Cookie consent (ROBUST LOGIC)
-      const banner = document.getElementById('cookie-banner');
-      const acceptBtn = document.getElementById('accept-cookies');
-      const rejectBtn = document.getElementById('reject-cookies');
-      
-      // Check for existing consent cookie
-      const getCookie = (name) => {
-        return document.cookie.split(';').some(c => c.trim().startsWith(name + '='));
-      };
-      
-      const getCookieValue = (name) => {
-        const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
-        return match ? match[2] : null;
-      };
-      
-      const setCookie = (name, value, days = 365) => {
-        const date = new Date();
-        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-        document.cookie = `${name}=${value}; expires=${date.toUTCString()}; path=/; SameSite=Strict${location.protocol === 'https:' ? '; Secure' : ''}`;
-      };
-      
-      const deleteCookie = (name) => {
-        document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/;`;
-      };
-      
-      // Clean up old cookie formats
-      if (getCookie('cookie_consent')) {
-        deleteCookie('cookie_consent');
-      }
-      
-      // Check cookie logic with 24-hour reset for rejected/ignored users
-      const checkCookieBanner = () => {
-        const cookieValue = getCookieValue('cookie_consent_granted');
-        
-        if (!cookieValue) {
-          // No cookie - show banner
-          setTimeout(() => {
-            banner.classList.add('show');
-            if (window.innerWidth < 768) {
-              banner.style.bottom = '15px';
-              banner.style.left = '15px';
-              banner.style.right = '15px';
-            }
-          }, 1200);
-          return;
-        }
-        
-        // Parse cookie value and timestamp
-        const [status, timestamp] = cookieValue.split('|');
-        const cookieDate = timestamp ? new Date(parseInt(timestamp)) : null;
-        const now = new Date();
-        
-        if (status === 'essential') {
-          // Accepted users - show again after 7 days
-          if (cookieDate && (now - cookieDate) > (7 * 24 * 60 * 60 * 1000)) {
-            setTimeout(() => {
-              banner.classList.add('show');
-              if (window.innerWidth < 768) {
-                banner.style.bottom = '15px';
-                banner.style.left = '15px';
-                banner.style.right = '15px';
-              }
-            }, 1200);
-          }
-        } else {
-          // Rejected or ignored users - show again after 24 hours
-          if (!cookieDate || (now - cookieDate) > (24 * 60 * 60 * 1000)) {
-            setTimeout(() => {
-              banner.classList.add('show');
-              if (window.innerWidth < 768) {
-                banner.style.bottom = '15px';
-                banner.style.left = '15px';
-                banner.style.right = '15px';
-              }
-            }, 1200);
-          }
-        }
-      };
-      
-      // Run cookie check
-      checkCookieBanner();
-      
-      // Accept cookies
-      acceptBtn?.addEventListener('click', () => {
-        const now = new Date().getTime();
-        setCookie('cookie_consent_granted', `essential|${now}`, 365);
+    } else {
+      cartoonGrid.innerHTML = '<div class="col-12 text-center py-5"><div class="alert alert-warning">No cartoons available at the moment. Check back soon!</div></div>';
+    }
+  }
+
+  // Cookie consent
+  var banner = document.getElementById('cookie-banner');
+  var acceptBtn = document.getElementById('accept-cookies');
+  var rejectBtn = document.getElementById('reject-cookies');
+  var DAY = 24 * 60 * 60 * 1000;
+
+  function getCookieValue(name) {
+    var m = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+    return m ? m[2] : null;
+  }
+  function setCookie(name, value, days) {
+    var d = new Date(); d.setTime(d.getTime() + days * DAY);
+    document.cookie = name + '=' + value + '; expires=' + d.toUTCString() + '; path=/; SameSite=Strict' + (location.protocol === 'https:' ? '; Secure' : '');
+  }
+  function deleteCookie(name) {
+    document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/;';
+  }
+  function showBanner() {
+    setTimeout(function () {
+      banner.classList.add('show');
+      if (window.innerWidth < 768) { banner.style.bottom = '15px'; banner.style.left = '15px'; banner.style.right = '15px'; }
+    }, 1200);
+  }
+
+  if (getCookieValue('cookie_consent')) deleteCookie('cookie_consent');
+
+  var cv = getCookieValue('cookie_consent_granted');
+  if (!cv) {
+    showBanner();
+  } else {
+    var parts = cv.split('|');
+    var status = parts[0];
+    var date = parts[1] ? new Date(parseInt(parts[1], 10)) : null;
+    var age = date ? (new Date() - date) : Infinity;
+    if (status === 'essential') { if (date && age > 7 * DAY) showBanner(); }
+    else if (!date || age > DAY) showBanner();
+  }
+
+  if (acceptBtn) acceptBtn.addEventListener('click', function () {
+    setCookie('cookie_consent_granted', 'essential|' + Date.now(), 365);
+    banner.classList.remove('show');
+  });
+  if (rejectBtn) rejectBtn.addEventListener('click', function () {
+    setCookie('cookie_consent_granted', 'rejected|' + Date.now(), 2);
+    banner.classList.remove('show');
+  });
+
+  // Auto-hide after 45s if ignored
+  setTimeout(function () {
+    if (banner.classList.contains('show')) {
+      var v = getCookieValue('cookie_consent_granted');
+      if (!v || v.indexOf('ignored') === -1) {
+        setCookie('cookie_consent_granted', 'ignored|' + Date.now(), 2);
         banner.classList.remove('show');
-        console.log('Essential cookies accepted');
-      });
-      
-      // Reject non-essential cookies
-      rejectBtn?.addEventListener('click', () => {
-        const now = new Date().getTime();
-        setCookie('cookie_consent_granted', `rejected|${now}`, 2); // Store for 2 days
-        banner.classList.remove('show');
-        console.log('Non-essential cookies rejected. Only essential functionality enabled.');
-      });
-      
-      // Auto-hide after 45 seconds if ignored (with consent recorded as "ignored")
-      setTimeout(() => {
-        if (banner.classList.contains('show')) {
-          const cookieValue = getCookieValue('cookie_consent_granted');
-          if (!cookieValue || !cookieValue.includes('ignored')) {
-            const now = new Date().getTime();
-            setCookie('cookie_consent_granted', `ignored|${now}`, 2); // Store for 2 days
-            banner.classList.remove('show');
-            console.log('Cookie consent ignored. Banner hidden for 24 hours.');
-          }
-        }
-      }, 45000);
-      
-      // Blog post snippet enhancement
-      document.querySelectorAll('.post-snippet').forEach(snippet => {
-        if (snippet.textContent.length > 150) {
-          snippet.innerHTML = snippet.textContent.substring(0, 150) + '...';
-        }
-      });
-    });
-    // ]]>
-  </script>
+      }
+    }
+  }, 45000);
+});
+</script>
 </body>
 </html>
